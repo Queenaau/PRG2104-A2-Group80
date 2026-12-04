@@ -4,7 +4,7 @@ import scala.annotation.tailrec
 
 /** Represents one raw logical CSV record extracted by the RFC 4180 parser.
   *
-  * @param rawText Raw verbatim record text (without trailing record terminator), used for duplicate detection.
+  * @param rawText Verbatim raw record text (without trailing record terminator), used for duplicate detection.
   * @param fields  Parsed field values or an error message if quoting is malformed.
   */
 final case class RawRecord(
