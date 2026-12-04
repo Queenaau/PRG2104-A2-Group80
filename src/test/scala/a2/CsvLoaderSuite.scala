@@ -11,13 +11,13 @@ class CsvLoaderSuite extends FunSuite:
   private val MessyFixturePath: String = "src/test/resources/fixtures/messy_crops.csv"
 
   test("CsvParser handles quoted commas, doubled quotes, quoted newlines, and blank lines") {
-    val csv =
-      """State,District,Crop
-        |
-        |MH,"Mumbai, Suburban","Rice ""Basmati"""
-        |"Kerala
-        |North",Kochi,Coconut
-        |   """.stripMargin
+    val csv = Seq(
+      "State,District,Crop",
+      "",
+      "MH,\"Mumbai, Suburban\",\"Rice \"\"Basmati\"\"\"",
+      "\"Kerala\nNorth\",Kochi,Coconut",
+      "   "
+    ).mkString("\n")
 
     val records = CsvParser.parse(csv)
     // Hand calc: 1 header + 2 data records (2 blank lines skipped) = 3 logical records
