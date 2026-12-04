@@ -1,0 +1,10 @@
+{
+  "group": 80,
+  "dataset": 3,
+  "distinction": "D1",
+  "numericColumns": ["Production", "Area"],
+  "q1": { "entity": "Crop",     "metric": "Production", "agg": "sum" },
+  "q2": { "group":  "State",    "value":  "Production" },
+  "q3": { "entity": "District", "attr1": "Production", "attr2": "Area", "op": "<", "threshold": "mean" },
+  "q4": { "entity": "District", "period": "Crop_Year", "value": "Production" }
+}
