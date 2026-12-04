@@ -1,5 +1,7 @@
 # Design Document — PRG2104 Assignment 2 (Group 80)
 
+Date: 2026-12-04
+
 ## 1. Domain, Group Parameters & Distinction Challenge
 - **Dataset**: Dataset #3 — *Crop Production Statistics — India* (`data/dataset.csv`, 15,000-row sample of `APY.csv`).
 - **Group Number**: `G = 80`
