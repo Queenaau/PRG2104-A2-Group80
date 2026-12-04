@@ -1,0 +1,5 @@
+[PLACEHOLDER - Architect Skeleton Only]
+Once Coder completes Q1Analysis, Q2Analysis, Q3Analysis, and Q4Analysis,
+regenerate this file from the project root before tagging v1.0:
+
+  sbt -batch "run data/dataset.csv" > docs/output.txt

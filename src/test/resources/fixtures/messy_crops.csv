@@ -1,0 +1,12 @@
+State,District,Crop,Crop_Year,Season,Area,Production,Yield
+
+Maharashtra,"Mumbai, Suburban","Rice ""Basmati""",2015,Kharif,100.5,250.25,2.49
+"Kerala
+North",Kochi,Coconut,2016,Whole Year,50.0,1200.0,
+   
+Punjab,Ludhiana,Wheat,2017,Rabi,200.0,500.0
+Bihar,Patna,   ,2018,Kharif,80.0,160.0,2.0
+Gujarat,Surat,Cotton,2018,Kharif,120.0,not_a_num,1.5
+Gujarat,Surat,Cotton,2018,Kharif,NaN,300.0,1.5
+Maharashtra,"Mumbai, Suburban","Rice ""Basmati""",2015,Kharif,100.5,250.25,2.49
+Gujarat,Surat,Cotton,2018,Kharif,120.0,not_a_num,1.5
