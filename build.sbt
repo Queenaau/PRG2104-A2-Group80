@@ -3,13 +3,12 @@ ThisBuild / version := "1.0.0"
 
 lazy val root = (project in file("."))
   .settings(
-    name := "PRG2104-A2-Group80",
+    name := "PRG2104-A2",
+    Compile / mainClass := Some("a2.Main"),
     scalacOptions ++= Seq(
       "-Wunused:all",
       "-deprecation",
       "-feature"
     ),
-    libraryDependencies ++= Seq(
-      "org.scalameta" %% "munit" % "1.0.2" % Test
-    )
+    libraryDependencies += "org.scalameta" %% "munit" % "1.0.0" % Test
   )
