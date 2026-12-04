@@ -24,9 +24,8 @@ object CsvParser:
     * @return Ordered sequence of parsed raw records (header is first element if non-empty).
     */
   def parse(content: String): Seq[RawRecord] =
-    val withoutBom =
+    val text =
       if content.startsWith("\uFEFF") then content.drop(1) else content
-    val normalized = withoutBom.replace("\r\n", "\n").replace('\r', '\n')
 
     @tailrec
     def loop(
@@ -39,22 +38,22 @@ object CsvParser:
         fieldsRev: List[String],
         accRev: List[RawRecord]
     ): List[RawRecord] =
-      if idx >= normalized.length then
+      if idx >= text.length then
         if inQuotes then
-          val raw = normalized.substring(recordStart, normalized.length)
+          val raw = text.substring(recordStart, text.length)
           (RawRecord(raw, Left("Unclosed quoted field at end of file")) :: accRev).reverse
         else
           val isBlank = fieldsRev.isEmpty && !fieldHadQuotes && fieldCharsRev.forall(_.isWhitespace)
           if isBlank then accRev.reverse
           else
-            val raw    = normalized.substring(recordStart, normalized.length)
+            val raw    = text.substring(recordStart, text.length)
             val fields = (fieldCharsRev.reverse.mkString :: fieldsRev).reverse
             (RawRecord(raw, Right(fields)) :: accRev).reverse
       else
-        val c = normalized.charAt(idx)
+        val c = text.charAt(idx)
         if inQuotes then
           if c == '"' then
-            if idx + 1 < normalized.length && normalized.charAt(idx + 1) == '"' then
+            if idx + 1 < text.length && text.charAt(idx + 1) == '"' then
               loop(
                 idx + 2,
                 recordStart,
@@ -110,12 +109,15 @@ object CsvParser:
             field :: fieldsRev,
             accRev
           )
-        else if c == '\n' then
+        else if c == '\r' || c == '\n' then
+          val nextIdx =
+            if c == '\r' && idx + 1 < text.length && text.charAt(idx + 1) == '\n' then idx + 2
+            else idx + 1
           val isBlank = fieldsRev.isEmpty && !fieldHadQuotes && fieldCharsRev.forall(_.isWhitespace)
           if isBlank then
             loop(
-              idx + 1,
-              idx + 1,
+              nextIdx,
+              nextIdx,
               inQuotes = false,
               atFieldStart = true,
               fieldHadQuotes = false,
@@ -124,11 +126,11 @@ object CsvParser:
               accRev
             )
           else
-            val raw    = normalized.substring(recordStart, idx)
+            val raw    = text.substring(recordStart, idx)
             val fields = (fieldCharsRev.reverse.mkString :: fieldsRev).reverse
             loop(
-              idx + 1,
-              idx + 1,
+              nextIdx,
+              nextIdx,
               inQuotes = false,
               atFieldStart = true,
               fieldHadQuotes = false,
