@@ -1,0 +1,11 @@
+target/
+project/target/
+project/project/
+.bsp/
+.idea/
+.metals/
+.bloop/
+*.iml
+*.log
+.DS_Store
+Thumbs.db
