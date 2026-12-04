@@ -9,9 +9,9 @@
 ## Group Members & Roles
 | Role | Member (Name & Student ID) | Primary Responsibilities |
 | :--- | :--- | :--- |
-| **Architect** | QueenaAu | Package structure, case-class model, `ParseError` ADT, RFC 4180 CSV loader, data-quality report, `docs/design.md`, PR design reviews |
-| **Coder** | Joshua | Q1–Q4 analysis implementations, generic `CollectionHelpers`, Distinction Challenge `D1` (`Query[-A, +B]`) implementation |
-| **Documenter** | YaoHui | Unit tests & fixtures, `docs/output.txt`, Section 4 discussion draft, Template 2 & AI Code Review Exhibit, submission document |
+| **Architect** | QueenaAu (26125591) | Package structure, case-class model, `ParseError` ADT, RFC 4180 CSV loader, data-quality report, `docs/design.md`, PR design reviews |
+| **Coder** | Joshua (24086746) | Q1–Q4 analysis implementations, generic `CollectionHelpers`, Distinction Challenge `D1` (`Query[-A, +B]`) implementation |
+| **Documenter** | YaoHui (24086365) | Unit tests & fixtures, `docs/output.txt`, Section 4 discussion draft, Template 2 & AI Code Review Exhibit, submission document |
 
 ## Group Parameters (`G = 80`)
 | Parameter | Formula | Group 80 Value | Analytical Meaning |
