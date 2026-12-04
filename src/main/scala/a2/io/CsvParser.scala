@@ -15,6 +15,7 @@ final case class RawRecord(
 /** Pure, immutable RFC 4180 CSV parser supporting quoted commas, doubled quotes (`""`),
   * embedded newlines inside quotes, and blank-line skipping.
   */
+// ai-assisted: #2
 object CsvParser:
 
   /** Parses raw CSV text into a sequence of logical records, skipping blank lines outside quotes.
