@@ -26,7 +26,8 @@ object ReportFormatter:
     * @return Formatted string with exactly 2 decimal digits.
     */
   def formatDecimal(value: Double): String =
-    String.format(Locale.ROOT, "%.2f", java.lang.Double.valueOf(value))
+    val normalized = if value == 0.0 then 0.0 else value
+    String.format(Locale.ROOT, "%.2f", java.lang.Double.valueOf(normalized))
 
   /** Renders the `== DATA QUALITY ==` section starting with `read`, `accepted`, and `rejected`.
     *

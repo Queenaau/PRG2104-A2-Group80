@@ -58,4 +58,5 @@ object AnalysisOutput:
     override val sectionHeader: String = "== Q4 =="
 
   /** Generic tabular output allowing a 5th analysis to be added without changing `ReportFormatter`. */
+  // ai-assisted: #1
   final case class CustomTabular(sectionHeader: String, rows: Seq[Seq[String]]) extends AnalysisOutput

@@ -6,6 +6,7 @@ import a2.report.ReportFormatter
 import munit.FunSuite
 
 /** Unit tests for the Architect's RFC 4180 CSV parser, loader, and report formatter. */
+// ai-assisted: #3
 class CsvLoaderSuite extends FunSuite:
 
   private val MessyFixturePath: String = "src/test/resources/fixtures/messy_crops.csv"
@@ -106,4 +107,29 @@ class CsvLoaderSuite extends FunSuite:
         |== Q3 ==
         |== Q4 ==""".stripMargin
     assertEquals(rendered, expected)
+  }
+
+  test("CsvLoader rejects unclosed quotes as malformed_csv and does not mark repeated invalid rows as duplicates") {
+    val csv =
+      """State,District,Crop,Crop_Year,Season,Area,Production,Yield
+        |Goa,North Goa,Rice,2019,Kharif,bad_area,10.0,1.0
+        |Goa,North Goa,Rice,2019,Kharif,bad_area,10.0,1.0
+        |Goa,"South Goa,Rice,2019,Kharif,10.0,20.0,2.0""".stripMargin
+
+    val result = CsvLoader.loadFromContent("malformed.csv", csv)
+    result.foreach { loaded =>
+      // Hand calc: 3 records read; 0 accepted; 2 bad_number (NOT duplicate) + 1 malformed_csv = 3 rejected
+      assertEquals(loaded.report.readCount, 3)
+      assertEquals(loaded.report.acceptedCount, 0)
+      assertEquals(loaded.report.rejectedCount, 3)
+      assertEquals(loaded.report.errorCounts.getOrElse(ParseError.CategoryBadNumber, 0), 2)
+      assertEquals(loaded.report.errorCounts.getOrElse(ParseError.CategoryDuplicate, 0), 0)
+      assertEquals(loaded.report.errorCounts.getOrElse(ParseError.CategoryMalformedCsv, 0), 1)
+    }
+  }
+
+  test("ReportFormatter.formatDecimal normalizes negative zero to 0.00") {
+    // Hand calc: -0.0 must print as "0.00" rather than "-0.00"
+    assertEquals(ReportFormatter.formatDecimal(-0.0), "0.00")
+    assertEquals(ReportFormatter.formatDecimal(12.345), "12.35")
   }

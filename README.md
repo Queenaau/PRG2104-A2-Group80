@@ -40,4 +40,4 @@ sbt test
 
 ## Q4 Interpretation (Data-Specific)
 *(To be finalised by Documenter/Coder against `docs/output.txt` once Q4 is implemented)*:
-In `data/dataset.csv` (1997–2020), total Indian crop production shows sharp year-on-year swings (e.g., `+419.98%` in `1998` and `+107.85%` in `2000` followed by `-59.63%` in `1999`), reflecting both multi-year coconut/sugarcane volume concentration in sampled districts and partial reporting coverage in `2020` (`-99.75%`).
+In `data/dataset.csv` (1997–2020), total Indian crop production shows sharp year-on-year swings (e.g., `+419.53%` in `1998` and `+107.85%` in `2000` followed by `-59.63%` in `1999`), reflecting both multi-year coconut/sugarcane volume concentration in sampled districts and partial reporting coverage in `2020` (`-99.75%`).
