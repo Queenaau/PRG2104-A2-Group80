@@ -10,7 +10,7 @@
 | Role | Member (Name & Student ID) | Primary Responsibilities |
 | :--- | :--- | :--- |
 | **Architect** | QueenaAu (26125591) | Package structure, case-class model, `ParseError` ADT, RFC 4180 CSV loader, data-quality report, `docs/design.md`, PR design reviews |
-| **Coder** | Joshua (24086746) | Q1–Q4 analysis implementations, generic `CollectionHelpers`, Distinction Challenge `D1` (`Query[-A, +B]`) implementation |
+| **Coder** | Joshua (24086746) | Q1–Q4 analysis implementations, generic `CollectionHelpers`, Distinction Challenge `D3` (single-pass streaming) implementation |
 | **Documenter** | YaoHui (24086365) | Unit tests & fixtures, `docs/output.txt`, Section 4 discussion draft, Template 2 & AI Code Review Exhibit, submission document |
 
 ## Group Parameters (`G = 80`)
@@ -21,7 +21,7 @@
 | **P (Q3)** | `20 + 5 × (80 mod 4)` | **20%** | Q3: Top **20%** `District`s by mean `Production` where mean `Area < mean(Area over all entities)` |
 | **Q4 Twist** | `80 mod 4 = 0` | **change** | Q4: Year-over-year percentage change in total `Production` across `Crop_Year` |
 
-**Distinction Challenge**: `D1` — Composable Query API (`Query[-A, +B]` with `map`, `filter`, and `andThen`).
+**Distinction Challenge**: `D3` — Single-pass streaming.
 
 ## Running the Project
 ```bash
